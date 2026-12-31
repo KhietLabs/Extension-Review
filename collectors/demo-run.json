@@ -1,0 +1,17 @@
+{
+  "tenant": "lab-79",
+  "policy": "ER-MV3-1",
+  "times": [
+    "2026-12-01T02:00:00Z",
+    "2026-12-15T02:00:00Z"
+  ],
+  "assertion": "For these synthetic files only: matched exports and complete enumerations for observed osquery scopes. NinjaOne pages complete. Device-to-tenant mapping verified. Individual error flags take precedence.",
+  "inputs": {
+    "01-osquery-A.json": "5933ae8d0e95dba26de499f53d488eb092eefd53bfd1be761d82f0adfba60d15",
+    "01-osquery-B.json": "39ac598adf7f8fc7f579b338e6d21690c890def2fb8840c4cd9bf16552887ef1",
+    "02-ninjaone-A.json": "d00ca65c23120a21e4f3f899afd30526d2b3a667b81218ff0259feacdc8bf0c6",
+    "02-ninjaone-B.csv": "8fbfce7ba64e7b9fedf6a687d04f5454b33fe2767b0331084404c02b2da98914",
+    "03-intune-A.csv": "5e233226ffe8f5eebec8e208147bfea9673f046910c0ee42c8d219ae22efbe7f",
+    "03-intune-B.csv": "83c9f652809c59de5d0576557c1d0796ece74e2781b06a44e25228addb044ace"
+  }
+}

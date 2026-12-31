@@ -1,0 +1,45 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"ER1 | One device per outer row. Decode NinjaOne ER1. transport before validation.",
+ "type":"object","additionalProperties":false,"required":["er","at"],
+ "properties":{
+  "er":{"const":1},"at":{"type":"string","format":"date-time","pattern":"Z$"},
+  "scopes":{"type":"array","minItems":1,"maxItems":1024,"items":{"$ref":"#/$defs/scope"}},
+  "error":{"enum":["OVERFLOW","ACCESS_DENIED","UNSUPPORTED","FAILED"]},
+  "observed":{"type":"integer","minimum":0}
+ },
+ "oneOf":[{"required":["scopes"],"not":{"anyOf":[{"required":["error"]},{"required":["observed"]}]}},{"required":["error"],"not":{"required":["scopes"]}}],
+ "$defs":{
+  "text":{"type":"string","minLength":1,"maxLength":512},
+  "list":{"type":"array","maxItems":512,"items":{"$ref":"#/$defs/text"}},
+  "scope":{
+   "type":"object","additionalProperties":false,"required":["browser","user","profile","ok","items"],
+   "properties":{
+    "browser":{"enum":["chrome","edge","chrome_beta","edge_beta","chrome_dev","edge_dev","chrome_canary","edge_canary"]},
+    "user":{"$ref":"#/$defs/text"},"profile":{"$ref":"#/$defs/text"},"ok":{"type":"boolean"},
+    "items":{"type":"array","maxItems":4096,"items":{"$ref":"#/$defs/item"}}
+   },
+   "if":{"properties":{"ok":{"const":false}}},"then":{"properties":{"items":{"maxItems":0}}}
+  },
+  "item":{
+   "type":"object","additionalProperties":false,"required":["id","v","name","mv","a","oa","h","oh","cs"],
+   "properties":{
+    "id":{"type":"string","pattern":"^[a-p]{32}$"},"v":{"type":"string","pattern":"^(0|[1-9][0-9]{0,4})([.](0|[1-9][0-9]{0,4})){0,3}$"},
+    "name":{"$ref":"#/$defs/text"},"mv":{"const":3},"a":{"$ref":"#/$defs/list"},"oa":{"$ref":"#/$defs/list"},
+    "h":{"$ref":"#/$defs/list"},"oh":{"$ref":"#/$defs/list"},
+    "cs":{"type":"array","maxItems":256,"items":{"$ref":"#/$defs/script"}}
+   }
+  },
+  "script":{
+    "type":"object","additionalProperties":false,"required":["matches"],
+    "anyOf":[{"required":["js"]},{"required":["css"]}],
+    "properties":{
+     "matches":{"$ref":"#/$defs/list","minItems":1},"exclude_matches":{"$ref":"#/$defs/list"},
+     "include_globs":{"$ref":"#/$defs/list"},"exclude_globs":{"$ref":"#/$defs/list"},
+     "js":{"$ref":"#/$defs/list","minItems":1},"css":{"$ref":"#/$defs/list","minItems":1},
+     "run_at":{"enum":["document_start","document_end","document_idle"]},"world":{"enum":["ISOLATED","MAIN"]},
+     "all_frames":{"type":"boolean"},"match_about_blank":{"type":"boolean"},"match_origin_as_fallback":{"type":"boolean"}
+    }
+  }
+ }
+}

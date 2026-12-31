@@ -1,0 +1,18 @@
+{
+  "revision": "ER-MV3-1",
+  "bands": {"LOW":0,"MEDIUM":20,"HIGH":45,"CRITICAL":75},
+  "api": {
+    "alarms":2,"storage":2,"contextMenus":2,"idle":2,"notifications":3,"sidePanel":3,"unlimitedStorage":4,
+    "activeTab":6,"offscreen":6,"tabGroups":6,"identity":8,"identity.email":9,"clipboardWrite":10,
+    "bookmarks":12,"topSites":12,"tabs":12,"webNavigation":14,"declarativeNetRequestFeedback":14,
+    "downloads":15,"sessions":15,"privacy":16,"browsingData":16,"geolocation":16,"contentSettings":16,
+    "declarativeNetRequest":18,"declarativeNetRequestWithHostAccess":18,"scripting":20,"downloads.open":20,
+    "webRequest":20,"history":22,"pageCapture":22,"desktopCapture":24,"tabCapture":24,"clipboardRead":25,
+    "userScripts":26,"management":28,"webRequestAuthProvider":28,"cookies":32,"webRequestBlocking":32,
+    "proxy":35,"nativeMessaging":40,"debugger":50
+  },
+  "api_cap":55,
+  "host":{"exact":10,"suffix":18,"file":20,"wide":30},
+  "content":{"exact":8,"suffix":16,"file":20,"wide":24,"extra":4,"cap":28},
+  "bonus":{"cookies_wide":20,"script_wide":15,"request_wide":15,"downloads_open":10}
+}

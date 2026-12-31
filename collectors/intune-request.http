@@ -1,0 +1,11 @@
+# Example for an authorized exporter outside the offline application.
+# Replace the policy UUID with the tenant's detection policy. No credentials belong here.
+POST https://graph.microsoft.com/v1.0/deviceManagement/reports/exportJobs
+Content-Type: application/json
+
+{
+  "reportName": "DeviceRunStatesByProactiveRemediation",
+  "filter": "(PolicyId eq 'aa079670-b427-54eb-894d-ed42f2f26cef')",
+  "select": ["DeviceId","DeviceName","PolicyId","LastAgentUpdateTime","PreRemediationDetectionScriptOutput","PreRemediationDetectionScriptError"],
+  "format":"csv"
+}
